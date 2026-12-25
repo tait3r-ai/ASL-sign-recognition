@@ -1,14 +1,5 @@
 # ASL Sign Recognition model
 
-## Summary
-
-This project recognizes isolated American Sign Language signs from video. MediaPipe extracts hand and face landmarks from each frame, and a causal attention model classifies the clip as one of 250 signs.
-
-- **Approach:** separate streams for the dominant hand, non-dominant hand and face, combined with alternating temporal and cross-part attention
-- **Data:** PopSign ASL v1.0, with 47 Deaf signers and 250 signs
-- **Result:** 93.9% validation accuracy on 8 signers never seen in training
-- **Built for live use:** the network is causal, so it can update its prediction as a sign unfolds
-
 ## Model Architecture
 
 The model classifies isolated ASL signs (250 classes) from MediaPipe landmarks. It treats each clip as three parallel streams (dominant hand, non-dominant hand and face) and alternates attention **over time** within each stream with attention **across streams** at each time step. The network is fully causal, so it can update its prediction as a sign unfolds.
@@ -58,13 +49,13 @@ After one full block, information from every part at every earlier time step can
 
 ### Readout
 
-A masked running mean summarizes each part up to the current time step. The three summaries are concatenated and passed through a linear layer, giving class logits at every step.
+A masked running mean summarizes each part up to the current time step. The three summaries are concatenated and passed through a linear layer, giving class logits at every step, ensuring that hands moving out of the frame will not significantly influence the output of the network.
 
 ## Dataset
 
 The preprocessed dataset used for training is at https://www.kaggle.com/datasets/tait3r/popsign-asl-landmarks
 
-The model is trained on [PopSign ASL v1.0](https://signdata.cc.gatech.edu/), a Georgia Tech dataset of isolated ASL signs recorded on Pixel 4A selfie cameras and released under CC BY 4.0. This project uses its "game" videos, which show the intended sign. The "non-game" videos are excluded because their labels are noisy.
+The original dataset came from [PopSign ASL v1.0](https://signdata.cc.gatech.edu/), a Georgia Tech dataset of isolated ASL signs recorded on Pixel 4A selfie cameras and released under CC BY 4.0.
 
 | Property | Value |
 |---|---|
@@ -94,7 +85,7 @@ The full set of videos is about 1 TB, so each one is streamed, processed with Me
 | Eyes | 32 |
 | Eyebrows | 20 |
 | Pose (nose, shoulders, elbows, wrists) | 7 |
-| Face anchors | 3 |
+| Face anchors | 3 | used for normalization
 
 MediaPipe's depth (z) values are dropped because they are much less reliable than x and y.
 
