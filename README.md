@@ -100,3 +100,9 @@ MediaPipe's depth (z) values are dropped because they are much less reliable tha
 ### Augmentation
 
 Training clips are randomly varied in speed, rotation, shear and horizontal stretch. Random blocks of time and regions of the frame are also masked out.
+
+## Demo Video
+
+<video src="ASL demo 2026-12-04 15-04-46-cropped.mp4" width="600" controls>
+    Demo video
+</video>
